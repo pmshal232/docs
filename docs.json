@@ -52,6 +52,17 @@
         ]
       },
       {
+        "tab": "Plugin Marketplace",
+        "groups": [
+          {
+            "group": "Web development",
+            "pages": [
+              "plugins/modern-web-guidance"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "API reference",
         "groups": [
           {
