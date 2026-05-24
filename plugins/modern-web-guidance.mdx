@@ -1,0 +1,83 @@
+---
+title: "Modern Web Guidance"
+description: "Google Chrome's agent skill for building better web apps with modern, high-performance, accessible, and secure APIs"
+icon: "chrome"
+---
+
+Modern Web Guidance is an agent skill maintained by the Google Chrome and Microsoft Edge teams. It steers coding agents away from legacy patterns toward modern browser APIs, improving performance, accessibility, and security in generated code.
+
+<Info>
+  Evaluation results show **+29 to +44 percentage point improvements** in code quality when this skill is active (unguided: 41–54% → guided: 77–91%).
+</Info>
+
+## What it covers
+
+Six core disciplines are included:
+
+<CardGroup cols={2}>
+  <Card title="User Experience" icon="sparkles">
+    View Transitions, animations, scroll effects, and parallax using modern CSS
+  </Card>
+  <Card title="CSS Layout" icon="table-columns">
+    Container queries, subgrid, modern color spaces, and text optimization
+  </Card>
+  <Card title="Performance" icon="gauge-high">
+    Preloading strategies, INP diagnostics, and task scheduling
+  </Card>
+  <Card title="Forms & UI" icon="window-restore">
+    Popover API, native dialogs, and built-in validation patterns
+  </Card>
+  <Card title="Accessibility" icon="universal-access">
+    Focus management, error announcements, and semantic markup patterns
+  </Card>
+  <Card title="Built-in AI" icon="brain">
+    Native translation, summarization, and language detection APIs
+  </Card>
+</CardGroup>
+
+## Installation
+
+### Claude Code
+
+```bash
+npx modern-web-guidance@latest install
+```
+
+This adds the skill to your Claude Code configuration. No API keys are required — it uses an offline TensorFlow.js model for local semantic search.
+
+### Try without installing
+
+```bash
+# Search for guidance on a topic
+npx modern-web-guidance@latest search "animate a dialog modal backdrop"
+
+# Retrieve a specific guide by ID
+npx modern-web-guidance@latest retrieve "animate-to-from-top-layer"
+```
+
+## Skill packs
+
+Two packs are available depending on your project:
+
+| Pack | Description | Token cost |
+|------|-------------|------------|
+| `modern-web-guidance` | Full web guidance across all six disciplines | ~234 tokens |
+| `chrome-extensions` | Guidance specific to Chrome extension development | ~181 tokens |
+
+## How it works
+
+When a relevant coding task is detected, the skill performs a local semantic search over expert-curated guides and injects matching guidance into the agent's context window. The search runs entirely offline — no data leaves your machine.
+
+## Privacy
+
+Anonymous, aggregated usage statistics are collected to improve guide quality. To opt out:
+
+```bash
+DISABLE_TELEMETRY=1 npx modern-web-guidance@latest install
+```
+
+## Source & license
+
+- **Repository**: [GoogleChrome/modern-web-guidance-src](https://github.com/GoogleChrome/modern-web-guidance-src)
+- **Software**: Apache License 2.0
+- **Guides**: CC-BY 4.0
