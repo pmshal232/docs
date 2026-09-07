@@ -1,15 +1,64 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "منصة EdTech | الاختبارات المركزية والوطنية",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#1D4ED8",
+    "light": "#3B82F6",
+    "dark": "#1E40AF"
   },
   "favicon": "/favicon.svg",
   "navigation": {
     "tabs": [
+      {
+        "tab": "دراسة المشروع",
+        "groups": [
+          {
+            "group": "المقدمة",
+            "pages": [
+              "edtech/index"
+            ]
+          },
+          {
+            "group": "السوق والمشكلة",
+            "pages": [
+              "edtech/problem",
+              "edtech/audience"
+            ]
+          },
+          {
+            "group": "المنتج",
+            "pages": [
+              "edtech/subjects-skills",
+              "edtech/product",
+              "edtech/mvp"
+            ]
+          },
+          {
+            "group": "التقنية",
+            "pages": [
+              "edtech/tech-stack",
+              "edtech/database",
+              "edtech/ai-features"
+            ]
+          },
+          {
+            "group": "المحتوى والعمل",
+            "pages": [
+              "edtech/content-strategy",
+              "edtech/business-model",
+              "edtech/marketing"
+            ]
+          },
+          {
+            "group": "القرارات",
+            "pages": [
+              "edtech/risks-kpis",
+              "edtech/recommendations"
+            ]
+          }
+        ]
+      },
       {
         "tab": "Guides",
         "groups": [
@@ -75,14 +124,14 @@
     "global": {
       "anchors": [
         {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
+          "anchor": "نظرة عامة",
+          "href": "edtech/index",
+          "icon": "graduation-cap"
         },
         {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
+          "anchor": "التوصيات",
+          "href": "edtech/recommendations",
+          "icon": "lightbulb"
         }
       ]
     }
@@ -94,14 +143,14 @@
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "label": "دراسة المشروع",
+        "href": "edtech/index"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "label": "التوصيات التنفيذية",
+      "href": "edtech/recommendations"
     }
   },
   "contextual": {

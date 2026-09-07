@@ -1,0 +1,84 @@
+---
+title: "تصميم قاعدة البيانات"
+description: "الجداول الأساسية والعلاقات بينها وحقول بنك الأسئلة"
+---
+
+## الجداول الأساسية
+
+| الجدول | الوظيفة |
+|--------|---------|
+| Users | الحساب العام: بريد، جوال، كلمة مرور، نوع المستخدم |
+| Students | بيانات الطالب: الصف، العمر، ولي الأمر، المدرسة |
+| Parents | بيانات ولي الأمر وربطه بالأبناء |
+| Teachers | بيانات المعلمين والصلاحيات |
+| Schools | بيانات المدارس والباقات |
+| Grades | الصفوف الدراسية |
+| Subjects | المواد |
+| Skills | المهارات الدقيقة لكل مادة وصف |
+| Questions | نص السؤال، الصف، المادة، المهارة، الصعوبة |
+| Answers | الخيارات والإجابة الصحيحة |
+| Exams | تعريف الاختبارات المحاكية |
+| ExamAttempts | محاولات الطالب في الاختبارات |
+| PracticeSessions | جلسات التدريب اليومية |
+| StudentSkillProgress | مستوى الطالب في كل مهارة |
+| Reports | تقارير الأداء |
+| Subscriptions | الاشتراكات والمدفوعات |
+
+---
+
+## العلاقات
+
+| العلاقة | النوع |
+|---------|-------|
+| Parent → Students | ولي أمر واحد لديه عدة طلاب |
+| Student → Grade | الطالب ينتمي إلى صف واحد |
+| Subject → Skills | كل مادة لها عدة مهارات |
+| Skill → Questions | كل مهارة لها عدة أسئلة |
+| Question → Answers | كل سؤال له عدة إجابات |
+| Student → ExamAttempts | الطالب لديه عدة محاولات |
+| ExamAttempt → Questions | محاولة تتضمن عدة أسئلة |
+| Student → StudentSkillProgress | تقدم الطالب حسب المهارة |
+| School → Teachers | مدرسة لديها عدة معلمين |
+| Teacher → Students | معلم يتابع عدة طلاب |
+| Subscription → User/School | اشتراك لفرد أو مدرسة |
+
+---
+
+## هيكل الكيانات
+
+```
+Users
+ ├── Parents
+ │    └── Students
+ │         ├── ExamAttempts
+ │         ├── PracticeSessions
+ │         └── StudentSkillProgress
+ ├── Teachers
+ │    └── Schools
+ └── Admins
+
+Grades
+ └── Subjects
+      └── Skills
+           └── Questions
+                └── Answers
+```
+
+---
+
+## حقول جدول Questions
+
+| الحقل | مثال |
+|-------|------|
+| id | 10091 |
+| grade_id | السادس |
+| subject_id | الرياضيات |
+| skill_id | قراءة الجداول |
+| difficulty | سهل / متوسط / صعب |
+| question_text | نص السؤال |
+| options | أ، ب، ج، د |
+| correct_answer | ب |
+| explanation | شرح مبسط |
+| source_type | مؤلف داخلي / مراجع تربوي |
+| status | مسودة / مراجعة / معتمد |
+| cognitive_level | تذكر / فهم / تطبيق / استدلال |
